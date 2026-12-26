@@ -1,1 +1,89 @@
-
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="MyDigitalOS — your personal software launcher and activity dashboard.">
+  <title>MyDigitalOS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Navigation">
+    <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>MyDigital<span>OS</span><small>PERSONAL WORKSPACE</small></span></a>
+    <div class="nav-group">
+      <p class="nav-label" data-i18n="workspace">Workspace</p>
+      <button class="nav active" data-view="dashboard"><span class="nav-icon">▦</span><span data-i18n="dashboard">Dashboard</span></button>
+      <button class="nav" data-view="software"><span class="nav-icon">▤</span><span data-i18n="allSoftware">All software</span><span class="nav-count" id="navCount">0</span></button>
+      <button class="nav" data-view="favorites"><span class="nav-icon">☆</span><span data-i18n="favorites">Favorites</span></button>
+      <button class="nav" data-view="activity"><span class="nav-icon">◷</span><span data-i18n="activity">Activity</span></button>
+      <p class="nav-label second" data-i18n="preferences">Preferences</p>
+      <button class="nav" data-view="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">Settings</span></button>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="local-box"><span class="status-dot"></span><div><strong data-i18n="localStorage">Local workspace</strong><small id="storageLabel">Browser storage</small></div></div>
+      <button class="add-btn side-add" data-action="add">＋ <span data-i18n="addSoftware">Add software</span></button>
+      <div class="version">MyDigitalOS · V1.0.0</div>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay" hidden></div>
+  <main>
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb"><span>MyDigitalOS</span><span class="slash">/</span><strong id="breadcrumb">Dashboard</strong></div>
+      <div class="top-search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search software" placeholder="Search software..." data-placeholder="search"><kbd>Ctrl K</kbd></div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      <button class="profile" data-action="settings" aria-label="Settings">RR</button>
+    </header>
+    <div class="content">
+      <div class="hero"><div><p class="eyebrow"><span class="status-dot"></span><span data-i18n="personalHub">PERSONAL SOFTWARE HUB</span></p><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Launch, organize and track your software in one place.</p></div><button class="add-btn" data-action="add">＋ <span data-i18n="addSoftware">Add software</span></button></div>
+      <section id="dashboardPanel" aria-label="Dashboard">
+        <div class="stats">
+          <article class="stat"><div class="stat-icon mint">▦</div><div><p data-i18n="totalSoftware">Total software</p><strong id="totalApps">0</strong><small data-i18n="registered">Registered applications</small></div></article>
+          <article class="stat"><div class="stat-icon blue">↗</div><div><p data-i18n="configured">Configured URLs</p><strong id="configuredApps">0</strong><small data-i18n="launchReady">Ready to launch</small></div></article>
+          <article class="stat"><div class="stat-icon amber">★</div><div><p data-i18n="favorites">Favorites</p><strong id="favoriteCount">0</strong><small data-i18n="quickAccess">Quick access</small></div></article>
+          <article class="stat"><div class="stat-icon purple">◷</div><div><p data-i18n="totalLaunches">Total launches</p><strong id="totalLaunches">0</strong><small data-i18n="recordedLocally">Recorded locally</small></div></article>
+        </div>
+        <div class="charts">
+          <article class="panel activity-chart"><div class="panel-head"><div><h2 data-i18n="launchActivity">Launch activity</h2><p data-i18n="launchActivityDesc">Software launches by day</p></div><div class="segmented" id="periods"><button data-period="7" class="selected">7D</button><button data-period="14">14D</button><button data-period="30">30D</button></div></div><canvas id="lineChart" role="img" aria-label="Software launch activity chart"></canvas><p class="chart-note" id="chartNote"></p></article>
+          <article class="panel category-chart"><div class="panel-head"><div><h2 data-i18n="byCategory">Software by category</h2><p data-i18n="distribution">Distribution of registered apps</p></div></div><div class="donut-layout"><div class="donut" id="donut"><div><strong id="donutTotal">0</strong><small data-i18n="software">Software</small></div></div><div id="legend" class="legend"></div></div></article>
+        </div>
+      </section>
+      <section id="launcherPanel" aria-label="Software launcher">
+        <div class="section-heading"><div><h2 id="launcherTitle">My software</h2><p id="softwareCount"></p></div><div class="filter-actions"><select id="sort" aria-label="Sort software"><option value="recent" data-i18n="recentFirst">Recently launched</option><option value="name" data-i18n="sortName">Name A–Z</option><option value="newest" data-i18n="newest">Newest first</option></select><button id="clearSearch" class="subtle" hidden data-i18n="clear">Clear</button></div></div>
+        <div class="category-tabs" id="categories" aria-label="Filter by category"></div>
+        <div class="software-grid" id="softwareGrid"></div>
+      </section>
+      <section id="activityPanel" class="panel recent" aria-label="Recent activity">
+        <div class="panel-head"><div><h2 data-i18n="recentActivity">Recent launch activity</h2><p data-i18n="historyDesc">Launches made from this workspace</p></div><button class="subtle" data-action="activity" id="viewAll" data-i18n="viewAll">View all</button></div>
+        <div id="activityList"></div>
+      </section>
+      <section id="settingsPanel" class="panel settings" hidden>
+        <h2 data-i18n="settings">Settings</h2>
+        <div class="setting-row"><div><strong data-i18n="theme">Appearance</strong><p data-i18n="themeDesc">Choose your dashboard theme.</p></div><select id="themeSelect" aria-label="Appearance"><option value="dark" data-i18n="dark">Dark</option><option value="light" data-i18n="light">Light</option><option value="system" data-i18n="system">System</option></select></div>
+        <div class="setting-row"><div><strong data-i18n="language">Language</strong><p data-i18n="languageDesc">Dashboard language.</p></div><select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+        <div class="setting-row"><div><strong data-i18n="backup">Backup and restore</strong><p data-i18n="backupDesc">Export or replace local workspace data using JSON.</p></div><div class="button-row"><button class="subtle" data-action="export" data-i18n="export">Export JSON</button><button class="subtle" data-action="import" data-i18n="import">Import JSON</button><input id="importInput" type="file" accept=".json,application/json" hidden></div></div>
+        <div class="setting-row"><div><strong data-i18n="reset">Reset workspace</strong><p data-i18n="resetDesc">Remove all local data and restore default applications.</p></div><button class="danger" data-action="reset" data-i18n="reset">Reset workspace</button></div>
+        <p class="privacy-note" data-i18n="privacyNote">Data stays in this browser. No passwords or API keys should be stored here. This version does not authenticate users or monitor remote server health.</p>
+      </section>
+      <footer>MyDigitalOS V1.0.0 <span>·</span> <span data-i18n="footer">Personal software integration</span></footer>
+    </div>
+  </main>
+</div>
+<dialog id="appDialog">
+ <form id="appForm">
+   <div class="dialog-head"><div><h2 id="dialogTitle">Add software</h2><p data-i18n="dialogDesc">Configure a software shortcut.</p></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Close">×</button></div>
+   <input type="hidden" id="appId">
+   <label><span data-i18n="appName">Software name</span><input id="appName" required maxlength="80" autocomplete="off"></label>
+   <label><span data-i18n="url">Website URL</span><input id="appUrl" type="url" placeholder="https://example.com" maxlength="1000"><small data-i18n="urlHint">Leave blank if not deployed yet. Only HTTP/HTTPS links.</small></label>
+   <label><span data-i18n="category">Category</span><input id="appCategory" list="categoryOptions" required maxlength="40"><datalist id="categoryOptions"></datalist></label>
+   <label><span data-i18n="description">Description</span><textarea id="appDescription" rows="2" maxlength="180"></textarea></label>
+   <label><span data-i18n="icon">Icon</span><select id="appIcon"><option value="factory">🏭 Factory</option><option value="education">🎓 Education</option><option value="notes">📝 Notes</option><option value="test">📋 Test</option><option value="students">👥 Students</option><option value="ai">🤖 AI</option><option value="code">💻 Code</option><option value="finance">💳 Finance</option><option value="tools">🛠 Tools</option><option value="web">🌐 Web</option></select></label>
+   <p class="form-error" id="formError" role="alert"></p><div class="dialog-actions"><button type="button" class="subtle" id="cancelDialog" data-i18n="cancel">Cancel</button><button type="submit" class="add-btn" data-i18n="save">Save software</button></div>
+ </form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
