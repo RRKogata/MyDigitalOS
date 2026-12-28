@@ -6,7 +6,7 @@
   const ICONS = {
     factory:['🏭','#17423c'], education:['🎓','#1c3960'], notes:['📝','#4a2e62'],
     test:['📋','#51401c'], students:['👥','#214d51'], ai:['🤖','#382f66'],
-    code:['💻','#1c3e5a'], finance:['💳','#354b2c'], tools:['🛠','#45443d'], web:['🌐','#1b4351'], game:['🎮','#384589']
+    code:['💻','#1c3e5a'], finance:['💳','#354b2c'], tools:['🛠','#45443d'], web:['🌐','#1b4351'], game:['🎮','#17423c']
   };
   const COLORS = ['#29e49a','#56baff','#ad90ff','#ffca6b','#14b8a6','#fa86b1','#8acb55','#f29465'];
   const EN = {
